@@ -1,0 +1,1558 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Financial Freedom Dashboard</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f5f5f5;
+        --card: #fff;
+        --ink: #17201d;
+        --muted: #66736f;
+        --line: #dedede;
+        --soft: #eef4f1;
+        --green: #0f8b5f;
+        --blue: #28708f;
+        --amber: #a56f18;
+        --red: #b9504c;
+        --shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 12px;
+        padding-bottom: 86px;
+        color: var(--ink);
+        background: var(--bg);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+          "PingFang SC", "Microsoft YaHei", sans-serif;
+        font-size: 16px;
+        line-height: 1.5;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1 {
+        margin-bottom: 6px;
+        font-size: 28px;
+        line-height: 1.1;
+        letter-spacing: 0;
+      }
+
+      h2 {
+        margin-bottom: 10px;
+        font-size: 20px;
+        line-height: 1.2;
+        letter-spacing: 0;
+      }
+
+      h3 {
+        margin-bottom: 8px;
+        font-size: 16px;
+      }
+
+      input,
+      select,
+      button,
+      textarea {
+        width: 100%;
+        min-height: 44px;
+        font: inherit;
+        font-size: 16px;
+        box-sizing: border-box;
+      }
+
+      input,
+      select,
+      textarea {
+        padding: 9px 10px;
+        color: var(--ink);
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        outline: none;
+      }
+
+      input:focus,
+      select:focus,
+      textarea:focus {
+        border-color: var(--green);
+        box-shadow: 0 0 0 3px rgba(15, 139, 95, 0.12);
+      }
+
+      button {
+        padding: 0 12px;
+        color: #fff;
+        background: var(--ink);
+        border: 0;
+        border-radius: 10px;
+        font-weight: 700;
+      }
+
+      .main-content {
+        width: min(1120px, 100%);
+        margin: 0 auto;
+        padding-bottom: 72px;
+      }
+
+      .app-header {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        justify-content: space-between;
+        margin-bottom: 12px;
+      }
+
+      .subtitle,
+      .muted,
+      .small {
+        color: var(--muted);
+      }
+
+      .subtitle {
+        margin-bottom: 0;
+      }
+
+      .small {
+        font-size: 13px;
+      }
+
+      .card {
+        margin-bottom: 12px;
+        padding: 14px;
+        background: var(--card);
+        border: 1px solid #ededed;
+        border-radius: 14px;
+        box-shadow: var(--shadow);
+      }
+
+      .hero-card {
+        color: #fff;
+        background: linear-gradient(135deg, var(--green), var(--blue));
+        border: 0;
+      }
+
+      .hero-card .muted,
+      .hero-card .small {
+        color: rgba(255, 255, 255, 0.82);
+      }
+
+      .hero-total {
+        display: block;
+        margin: 8px 0;
+        font-size: 34px;
+        line-height: 1.05;
+        letter-spacing: 0;
+        overflow-wrap: anywhere;
+      }
+
+      .grid {
+        display: block;
+      }
+
+      .metric-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .metric {
+        min-width: 0;
+        padding: 12px;
+        background: var(--soft);
+        border-radius: 12px;
+      }
+
+      .metric span {
+        display: block;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .metric strong {
+        display: block;
+        margin-top: 5px;
+        font-size: 18px;
+        overflow-wrap: anywhere;
+      }
+
+      .progress-block {
+        margin-top: 12px;
+      }
+
+      .progress-head {
+        display: flex;
+        gap: 8px;
+        align-items: baseline;
+        justify-content: space-between;
+        margin-bottom: 6px;
+        font-weight: 700;
+      }
+
+      .progress-track {
+        height: 10px;
+        overflow: hidden;
+        background: #dde8e4;
+        border-radius: 999px;
+      }
+
+      .progress-fill {
+        width: 0;
+        height: 100%;
+        background: linear-gradient(90deg, var(--green), var(--amber));
+        border-radius: inherit;
+      }
+
+      .form-grid {
+        display: grid;
+        gap: 10px;
+      }
+
+      .field {
+        display: grid;
+        gap: 5px;
+      }
+
+      .field span {
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .button-secondary {
+        color: var(--ink);
+        background: var(--soft);
+      }
+
+      .button-danger {
+        background: var(--red);
+      }
+
+      .alert {
+        padding: 12px;
+        color: #473008;
+        background: #fff4d8;
+        border: 1px solid #f0d28d;
+        border-radius: 12px;
+      }
+
+      .list {
+        display: grid;
+        gap: 8px;
+      }
+
+      .row {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 0;
+        border-top: 1px solid #eee;
+      }
+
+      .row:first-child {
+        border-top: 0;
+      }
+
+      .row > div {
+        min-width: 0;
+      }
+
+      .row strong,
+      .row b {
+        overflow-wrap: anywhere;
+      }
+
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        min-height: 28px;
+        padding: 0 9px;
+        color: var(--green);
+        background: #e8f7f0;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .tag.warn {
+        color: var(--amber);
+        background: #fff1d6;
+      }
+
+      .asset-card .actions,
+      .social-actions {
+        margin-top: 10px;
+      }
+
+      .bottom-nav {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 10;
+        height: 58px;
+        background: #fff;
+        border-top: 1px solid #ddd;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+      }
+
+      .bottom-nav button {
+        width: auto;
+        min-width: 50px;
+        min-height: 44px;
+        padding: 0 7px;
+        color: var(--muted);
+        background: transparent;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .bottom-nav button.active {
+        color: var(--green);
+        background: #e8f7f0;
+      }
+
+      .hidden-file {
+        display: none;
+      }
+
+      .status-text {
+        min-height: 22px;
+        margin: 8px 0 0;
+        color: var(--green);
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .chart-wrap {
+        margin-top: 12px;
+        height: 180px;
+      }
+
+      .chart-wrap canvas {
+        width: 100%;
+        height: 100%;
+      }
+
+      @media (min-width: 769px) {
+        body {
+          padding: 24px;
+          padding-bottom: 96px;
+        }
+
+        .grid {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 12px;
+        }
+
+        .form-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .field.full,
+        .form-grid button,
+        .form-grid .status-text {
+          grid-column: 1 / -1;
+        }
+
+        .metric-grid {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+
+        .bottom-nav {
+          left: 50%;
+          width: min(760px, calc(100% - 24px));
+          transform: translateX(-50%);
+          bottom: 12px;
+          border: 1px solid #ddd;
+          border-radius: 18px;
+          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main id="app" class="main-content" aria-live="polite"></main>
+
+    <nav class="bottom-nav" aria-label="底部导航">
+      <button type="button" data-view="overview">总览</button>
+      <button type="button" data-view="deposits">入金</button>
+      <button type="button" data-view="dca">定投</button>
+      <button type="button" data-view="fixed">固定资产</button>
+      <button type="button" data-view="social">社保</button>
+      <button type="button" data-view="settings">设置</button>
+    </nav>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+      const STORAGE_KEY = "financialFreedomApp";
+      const OLD_STORAGE_KEY = "ff_financial_dashboard_v1";
+      const A8_TARGET_RMB = 10000000;
+      let appState;
+      let activeView = "overview";
+
+      const fixedAssets = [
+        {
+          id: "cash_reserve",
+          name: "人民币现金储备",
+          type: "现金",
+          area: null,
+          areaUnit: "",
+          currentValueRMB: 250000,
+          updateRule: "手动更新",
+          source: "",
+          note: ""
+        },
+        {
+          id: "maoming_house",
+          name: "茂名保利天寰房产",
+          type: "房产",
+          area: 104,
+          areaUnit: "㎡",
+          currentValueRMB: 800000,
+          updateRule: "每月1号查询线上挂牌价/成交价后手动更新",
+          source: "",
+          note: "出租中，历史月租金2650 RMB"
+        },
+        {
+          id: "zhongshan_house",
+          name: "中山越秀星汇云锦C区住宅",
+          type: "房产",
+          area: 138,
+          areaUnit: "㎡",
+          currentValueRMB: 1500000,
+          updateRule: "每月1号查询线上挂牌价/成交价后手动更新",
+          source: "",
+          note: "自住房"
+        },
+        {
+          id: "zhongshan_parking",
+          name: "中山越秀星汇云锦C区车位",
+          type: "车位",
+          area: null,
+          areaUnit: "",
+          currentValueRMB: 60000,
+          updateRule: "每月1号查询同小区车位价格后手动更新",
+          source: "",
+          note: ""
+        },
+        {
+          id: "nio_ec6",
+          name: "2024款蔚来EC6 75度租电",
+          type: "车辆",
+          area: null,
+          areaUnit: "",
+          currentValueRMB: 150000,
+          updateRule: "每月1号查询二手车平台估值后手动更新",
+          source: "",
+          note: "75度租电/BaaS"
+        }
+      ];
+
+      const socialSecurity = {
+        city: "深圳",
+        type: "一档社保",
+        paidMonths: 40,
+        targetMonths: 240,
+        remainingMonths: 200,
+        pension: {
+          paidMonths: 40,
+          balanceRMB: 11136
+        },
+        medical: {
+          paidMonths: 40,
+          totalPaidRMB: 538.16,
+          personalAccountRMB: 134.54
+        },
+        unemployment: {
+          paidMonths: 40,
+          personalPaidRMB: 204.44,
+          companyPaidRMB: 687.96
+        },
+        workInjury: {
+          paidMonths: 40,
+          companyPaidRMB: 304.89
+        },
+        maternity: {
+          paidMonths: 40,
+          companyPaidRMB: 33.64
+        },
+        housingFund: {
+          enabled: false,
+          balanceRMB: 0,
+          note: "无住房公积金"
+        },
+        contributionBase: {
+          pensionBaseRMB: 4775,
+          medicalAndMaternityBaseRMB: 6727,
+          injuryAndUnemploymentBaseRMB: 2520
+        },
+        note: "社保作为长期保障权益单独跟踪，目标至少缴满20年。"
+      };
+
+      const defaultAppState = {
+        settings: {
+          usdCnyRate: 7.25,
+          lastUpdated: "",
+          appsScriptUrl: "",
+          ibkrTargetAssetsUSD: 96204.49,
+          schwabAssetsUSD: 570,
+          domesticFundsRMB: 20661.3
+        },
+        annualDeposits2026: {
+          ibkrUSD: 21100.02,
+          schwabUSD: 570,
+          totalUSD: 21670.02,
+          minimumTargetRMB: 150000,
+          satisfactionTargetRMB: 250000
+        },
+        deposits: [],
+        dailyInvestments: [],
+        fixedAssets,
+        fixedAssetHistory: [],
+        socialSecurity,
+        socialSecurityHistory: []
+      };
+
+      // 口径规则：
+      // 1. IBKR A/B/C 是 $500K / $1M 投资目标口径。
+      // 2. Schwab 是独立证券账户，不并入 IBKR 目标。
+      // 3. 国内B仓基金、国内C仓基金不并入 IBKR 目标。
+      // 4. 固定资产不并入 IBKR，只用于 A8 总资产。
+      // 5. 社保是长期保障权益，不并入投资资产。
+      // 6. A8目标为 10,000,000 RMB。
+      // 7. A8默认计入：固定资产 + 广义证券投资资产。
+      // 8. A8默认不计入社保。
+      // 9. 年度入金按人民币口径展示，由用户输入 USD/CNY 汇率后自动换算。
+      // 10. 模型资产已经删除，不允许再出现在固定资产模块里。
+
+      init();
+
+      function init() {
+        appState = loadState();
+        render();
+      }
+
+      function loadState() {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          try {
+            return normalizeState(JSON.parse(saved));
+          } catch {
+            return structuredCloneSafe(defaultAppState);
+          }
+        }
+
+        const initial = structuredCloneSafe(defaultAppState);
+        const old = localStorage.getItem(OLD_STORAGE_KEY);
+        if (old) {
+          try {
+            const oldState = JSON.parse(old);
+            if (typeof oldState?.fx?.usdCny === "number") {
+              initial.settings.usdCnyRate = oldState.fx.usdCny;
+            }
+          } catch {}
+        }
+
+        saveState(initial);
+        return initial;
+      }
+
+      function normalizeState(input) {
+        const defaults = structuredCloneSafe(defaultAppState);
+        return {
+          settings: { ...defaults.settings, ...(input.settings || {}) },
+          annualDeposits2026: {
+            ...defaults.annualDeposits2026,
+            ...(input.annualDeposits2026 || {})
+          },
+          deposits: Array.isArray(input.deposits) ? input.deposits : [],
+          dailyInvestments: Array.isArray(input.dailyInvestments)
+            ? input.dailyInvestments
+            : [],
+          fixedAssets: Array.isArray(input.fixedAssets)
+            ? input.fixedAssets.filter((asset) => asset.id !== "model_assets")
+            : defaults.fixedAssets,
+          fixedAssetHistory: Array.isArray(input.fixedAssetHistory)
+            ? input.fixedAssetHistory
+            : [],
+          socialSecurity: {
+            ...defaults.socialSecurity,
+            ...(input.socialSecurity || {}),
+            pension: {
+              ...defaults.socialSecurity.pension,
+              ...(input.socialSecurity?.pension || {})
+            },
+            medical: {
+              ...defaults.socialSecurity.medical,
+              ...(input.socialSecurity?.medical || {})
+            },
+            unemployment: {
+              ...defaults.socialSecurity.unemployment,
+              ...(input.socialSecurity?.unemployment || {})
+            },
+            workInjury: {
+              ...defaults.socialSecurity.workInjury,
+              ...(input.socialSecurity?.workInjury || {})
+            },
+            maternity: {
+              ...defaults.socialSecurity.maternity,
+              ...(input.socialSecurity?.maternity || {})
+            },
+            housingFund: {
+              ...defaults.socialSecurity.housingFund,
+              ...(input.socialSecurity?.housingFund || {})
+            },
+            contributionBase: {
+              ...defaults.socialSecurity.contributionBase,
+              ...(input.socialSecurity?.contributionBase || {})
+            }
+          },
+          socialSecurityHistory: Array.isArray(input.socialSecurityHistory)
+            ? input.socialSecurityHistory
+            : []
+        };
+      }
+
+      function saveState(nextState = appState) {
+        nextState.settings.lastUpdated = new Date().toISOString();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(nextState));
+      }
+
+      function render() {
+        document.querySelector("#app").innerHTML = `
+          <header class="app-header">
+            <div>
+              <h1>Financial Status</h1>
+              <p class="subtitle">${escapeHtml(getViewTitle(activeView))}</p>
+            </div>
+          </header>
+          ${renderView(activeView)}
+        `;
+
+        document.querySelectorAll("[data-view]").forEach((button) => {
+          button.classList.toggle("active", button.dataset.view === activeView);
+        });
+        window.requestAnimationFrame(renderCharts);
+      }
+
+      function renderView(view) {
+        if (view === "deposits") return renderDeposits();
+        if (view === "dca") return renderDca();
+        if (view === "fixed") return renderFixedAssets();
+        if (view === "social") return renderSocialSecurity();
+        if (view === "settings") return renderSettings();
+        return renderOverview();
+      }
+
+      function renderCharts() {
+        const canvas = document.querySelector("#overview-chart");
+        if (!canvas || !window.Chart) return;
+
+        const annual = getAnnualStats();
+        const ibkr = getIbkrStats();
+        const a8 = getA8Stats();
+        const social = getSocialStats();
+
+        if (window.overviewChart) window.overviewChart.destroy();
+        window.overviewChart = new Chart(canvas, {
+          type: "bar",
+          data: {
+            labels: ["年度最低", "年度满意", "IBKR $500K", "A8", "社保20年"],
+            datasets: [
+              {
+                label: "完成率",
+                data: [
+                  annual.minimumProgress * 100,
+                  annual.satisfactionProgress * 100,
+                  ibkr.progress500k * 100,
+                  a8.progress * 100,
+                  social.progress * 100
+                ],
+                backgroundColor: [
+                  "#0f8b5f",
+                  "#28708f",
+                  "#a56f18",
+                  "#0f8b5f",
+                  "#28708f"
+                ]
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                ticks: {
+                  callback: (value) => `${value}%`
+                }
+              }
+            }
+          }
+        });
+      }
+
+      function renderOverview() {
+        const annual = getAnnualStats();
+        const ibkr = getIbkrStats();
+        const a8 = getA8Stats();
+        const social = getSocialStats();
+        const fixedStatus = getFixedAssetMonthStatus();
+        const reminder = getFixedAssetReminder();
+
+        return `
+          ${reminder ? `<section class="alert card">${escapeHtml(reminder)}</section>` : ""}
+          <section class="card hero-card">
+            <p class="small">2026年度入金进度</p>
+            <strong class="hero-total">${formatRMB(annual.totalRMB)}</strong>
+            <p class="muted">2026合计入金 ${formatUSD(
+              annual.totalUSD
+            )} · 当前汇率 ${formatNumber(appState.settings.usdCnyRate)}</p>
+            ${progressHtml(
+              "年度最低目标",
+              annual.minimumProgress,
+              `${formatRMB(appState.annualDeposits2026.minimumTargetRMB)} · 还差 ${formatRMB(annual.minimumRemaining)}`
+            )}
+            ${progressHtml(
+              "年度满意目标",
+              annual.satisfactionProgress,
+              `${formatRMB(appState.annualDeposits2026.satisfactionTargetRMB)} · 还差 ${formatRMB(annual.satisfactionRemaining)}`
+            )}
+            <div class="chart-wrap">
+              <canvas id="overview-chart" aria-label="目标进度图"></canvas>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2>IBKR目标进度</h2>
+            ${progressHtml("$500K目标", ibkr.progress500k, `${formatUSD(ibkr.ibkrUSD)} / $500,000.00`)}
+            ${progressHtml("$1M目标", ibkr.progress1m, `${formatUSD(ibkr.ibkrUSD)} / $1,000,000.00`)}
+            <p class="small">Schwab、国内基金、固定资产、社保均不并入 IBKR 目标。</p>
+          </section>
+
+          <section class="card">
+            <h2>A8目标进度</h2>
+            ${progressHtml("A8总资产目标", a8.progress, `${formatRMB(a8.currentRMB)} / ${formatRMB(A8_TARGET_RMB)}`)}
+            <div class="metric-grid">
+              ${metricHtml("固定资产", formatRMB(a8.fixedAssetsRMB))}
+              ${metricHtml("广义证券投资资产", formatRMB(a8.broadInvestmentsRMB))}
+              ${metricHtml("A8差额", formatRMB(a8.remainingRMB))}
+              ${metricHtml("完成率", formatPct(a8.progress))}
+            </div>
+          </section>
+
+          <section class="grid">
+            <article class="card">
+              <h2>固定资产本月状态</h2>
+              <span class="tag ${fixedStatus.allUpdated ? "" : "warn"}">${fixedStatus.allUpdated ? "本月已全部更新" : "本月未全部更新"}</span>
+              <p class="small" style="margin-top: 8px">固定资产合计 ${formatRMB(
+                getFixedAssetsTotal()
+              )}，每月1号手动查询后录入。</p>
+            </article>
+            <article class="card">
+              <h2>社保20年目标</h2>
+              ${progressHtml("缴费期数", social.progress, `已缴${social.paidMonths}期 / 目标${social.targetMonths}期 · 剩余${social.remainingMonths}期`)}
+            </article>
+          </section>
+
+          <section class="card">
+            <h2>年度入金明细</h2>
+            <label class="field">
+              <span>USD/CNY</span>
+              <input id="overview-rate" data-rate-input type="number" step="0.0001" min="0" value="${appState.settings.usdCnyRate}" />
+            </label>
+            <div class="metric-grid" style="margin-top: 10px">
+              ${metricHtml("IBKR 已完成入金", formatUSD(annual.ibkrUSD))}
+              ${metricHtml("Schwab 已完成入金", formatUSD(annual.schwabUSD))}
+              ${metricHtml("2026合计入金", formatUSD(annual.totalUSD))}
+              ${metricHtml("折算人民币", formatRMB(annual.totalRMB))}
+            </div>
+          </section>
+        `;
+      }
+
+      function renderDeposits() {
+        const annual = getAnnualStats();
+        return `
+          <section class="card">
+            <h2>入金记录</h2>
+            <p class="small">保存后会写入 localStorage，并更新年度入金进度。</p>
+            <form class="form-grid" data-form="deposit">
+              ${fieldHtml("日期", "date", "date", getTodayIso())}
+              ${selectHtml("账户", "account", [["IBKR","IBKR"],["Schwab","Schwab"],["domesticB","国内B仓"],["domesticC","国内C仓"],["other","其他"]])}
+              ${fieldHtml("金额", "amount", "number", "", "0.01")}
+              ${selectHtml("币种", "currency", [["USD","USD"],["RMB","RMB"]])}
+              ${selectHtml("类型", "type", [["deposit","入金"],["correction","修正"],["other","其他"]])}
+              ${fieldHtml("备注", "note", "text", "", "", "full")}
+              <button type="submit">保存入金</button>
+              <p id="deposit-status" class="status-text"></p>
+            </form>
+          </section>
+          <section class="card">
+            <h2>2026入金汇总</h2>
+            <div class="metric-grid">
+              ${metricHtml("合计USD", formatUSD(annual.totalUSD))}
+              ${metricHtml("折算RMB", formatRMB(annual.totalRMB))}
+              ${metricHtml("最低目标", formatPct(annual.minimumProgress))}
+              ${metricHtml("满意目标", formatPct(annual.satisfactionProgress))}
+            </div>
+          </section>
+          <section class="card">
+            <h2>最近入金记录</h2>
+            ${recordsHtml(appState.deposits, renderDepositRecord)}
+          </section>
+        `;
+      }
+
+      function renderDca() {
+        return `
+          <section class="card">
+            <h2>定投记录</h2>
+            <form class="form-grid" data-form="investment">
+              ${fieldHtml("日期", "date", "date", getTodayIso())}
+              ${selectHtml("账户", "account", [["domesticB","国内B仓"],["domesticC","国内C仓"],["other","其他"]])}
+              ${fieldHtml("金额 RMB", "amountRMB", "number", "200", "0.01")}
+              ${fieldHtml("备注", "note", "text", "", "", "full")}
+              <button type="submit">保存定投</button>
+              <p id="investment-status" class="status-text"></p>
+            </form>
+          </section>
+          <section class="card">
+            <h2>最近定投记录</h2>
+            ${recordsHtml(appState.dailyInvestments, renderInvestmentRecord)}
+          </section>
+        `;
+      }
+
+      function renderFixedAssets() {
+        const total = getFixedAssetsTotal();
+        const historyRows = appState.fixedAssetHistory
+          .slice()
+          .sort((a, b) => b.date.localeCompare(a.date))
+          .slice(0, 8);
+        return `
+          <section class="card">
+            <h2>固定资产合计</h2>
+            <strong class="hero-total" style="color: var(--ink); font-size: 30px">${formatRMB(total)}</strong>
+            <p class="small">固定资产合计由 fixedAssets 自动 reduce 计算；模型资产已删除，不计入。</p>
+          </section>
+          <section class="card">
+            <h2>更新估值</h2>
+            <form class="form-grid" data-form="fixed">
+              ${selectHtml("资产", "assetId", appState.fixedAssets.map((asset) => [asset.id, asset.name]))}
+              ${fieldHtml("日期", "date", "date", getTodayIso())}
+              ${fieldHtml("新估值 RMB", "newValueRMB", "number", "", "1")}
+              ${fieldHtml("更新来源", "source", "text", "贝壳/安居客/小区挂牌价/手动估算")}
+              ${fieldHtml("备注", "note", "text", "", "", "full")}
+              <button type="submit">保存估值</button>
+              <p id="fixed-status" class="status-text"></p>
+            </form>
+          </section>
+          <section class="grid">
+            ${appState.fixedAssets.map(renderAssetCard).join("")}
+          </section>
+          <section id="fixed-history" class="card">
+            <h2>估值历史</h2>
+            ${recordsHtml(historyRows, renderFixedHistory)}
+          </section>
+        `;
+      }
+
+      function renderSocialSecurity() {
+        const social = appState.socialSecurity;
+        const stats = getSocialStats();
+        return `
+          <section class="card">
+            <h2>${escapeHtml(social.city)}${escapeHtml(social.type)}</h2>
+            ${progressHtml("20年目标完成率", stats.progress, `已缴${stats.paidMonths}期 · 目标${stats.targetMonths}期 · 剩余${stats.remainingMonths}期`)}
+            <div class="metric-grid" style="margin-top: 12px">
+              ${metricHtml("养老余额", formatRMB(social.pension.balanceRMB))}
+              ${metricHtml("医疗累计", formatRMB(social.medical.totalPaidRMB))}
+              ${metricHtml("医疗个人账户", formatRMB(social.medical.personalAccountRMB))}
+              ${metricHtml("住房公积金", social.housingFund.enabled ? formatRMB(social.housingFund.balanceRMB) : "无")}
+              ${metricHtml("失业个人缴费", formatRMB(social.unemployment.personalPaidRMB))}
+              ${metricHtml("失业公司缴费", formatRMB(social.unemployment.companyPaidRMB))}
+              ${metricHtml("工伤公司缴费", formatRMB(social.workInjury.companyPaidRMB))}
+              ${metricHtml("生育公司缴费", formatRMB(social.maternity.companyPaidRMB))}
+            </div>
+            <p class="small" style="margin-top: 10px">${escapeHtml(social.note)}</p>
+            <div class="actions social-actions">
+              <button type="button" data-action="social-focus" data-field="paidMonths">更新已缴期数</button>
+              <button type="button" class="button-secondary" data-action="social-focus" data-field="pensionBalanceRMB">更新养老余额</button>
+              <button type="button" class="button-secondary" data-action="social-focus" data-field="medicalPersonalAccountRMB">更新医疗余额</button>
+              <button type="button" class="button-secondary" data-action="social-focus" data-field="unemploymentPersonalPaidRMB">更新失业/工伤/生育金额</button>
+              <button type="button" class="button-secondary" data-action="view-social-history">查看社保历史</button>
+            </div>
+          </section>
+          <section class="card">
+            <h2>更新社保数据</h2>
+            <form class="form-grid" data-form="social">
+              ${fieldHtml("日期", "date", "date", getTodayIso())}
+              ${fieldHtml("已缴期数", "paidMonths", "number", social.paidMonths, "1")}
+              ${fieldHtml("养老余额 RMB", "pensionBalanceRMB", "number", social.pension.balanceRMB, "0.01")}
+              ${fieldHtml("医疗累计 RMB", "medicalTotalPaidRMB", "number", social.medical.totalPaidRMB, "0.01")}
+              ${fieldHtml("医疗个人账户 RMB", "medicalPersonalAccountRMB", "number", social.medical.personalAccountRMB, "0.01")}
+              ${fieldHtml("失业个人缴费 RMB", "unemploymentPersonalPaidRMB", "number", social.unemployment.personalPaidRMB, "0.01")}
+              ${fieldHtml("失业公司缴费 RMB", "unemploymentCompanyPaidRMB", "number", social.unemployment.companyPaidRMB, "0.01")}
+              ${fieldHtml("工伤公司缴费 RMB", "workInjuryCompanyPaidRMB", "number", social.workInjury.companyPaidRMB, "0.01")}
+              ${fieldHtml("生育公司缴费 RMB", "maternityCompanyPaidRMB", "number", social.maternity.companyPaidRMB, "0.01")}
+              ${fieldHtml("备注", "note", "text", "", "", "full")}
+              <button type="submit">保存社保数据</button>
+              <p id="social-status" class="status-text"></p>
+            </form>
+          </section>
+          <section id="social-history" class="card">
+            <h2>社保历史</h2>
+            ${recordsHtml(appState.socialSecurityHistory.slice().reverse().slice(0, 8), renderSocialHistory)}
+          </section>
+        `;
+      }
+
+      function renderSettings() {
+        const rules = [
+          "IBKR A/B/C 是 $500K / $1M 投资目标口径。",
+          "Schwab 是独立证券账户，不并入 IBKR 目标。",
+          "国内B仓基金、国内C仓基金不并入 IBKR 目标。",
+          "固定资产不并入 IBKR，只用于 A8 总资产。",
+          "社保是长期保障权益，不并入投资资产。",
+          "A8目标为 10,000,000 RMB。",
+          "A8默认计入：固定资产 + 广义证券投资资产。",
+          "A8默认不计入社保。",
+          "年度入金按人民币口径展示，由用户输入 USD/CNY 汇率后自动换算。",
+          "模型资产已经删除，不允许再出现在固定资产模块里。"
+        ];
+        return `
+          <section class="card">
+            <h2>JSON备份</h2>
+            <div class="actions">
+              <button type="button" data-action="export">导出JSON备份</button>
+              <button type="button" class="button-secondary" data-action="import">导入JSON备份</button>
+            </div>
+            <input id="backup-file" class="hidden-file" type="file" accept="application/json,.json" />
+            <p id="backup-status" class="status-text"></p>
+          </section>
+          <section class="card">
+            <h2>目标与估值参数</h2>
+            <form class="form-grid" data-form="settings">
+              ${fieldHtml("USD/CNY", "usdCnyRate", "number", appState.settings.usdCnyRate, "0.0001")}
+              ${fieldHtml("Apps Script Web App URL", "appsScriptUrl", "url", appState.settings.appsScriptUrl || "", "", "full")}
+              ${fieldHtml("IBKR目标资产 USD", "ibkrTargetAssetsUSD", "number", appState.settings.ibkrTargetAssetsUSD, "0.01")}
+              ${fieldHtml("Schwab资产 USD", "schwabAssetsUSD", "number", appState.settings.schwabAssetsUSD, "0.01")}
+              ${fieldHtml("国内基金 RMB", "domesticFundsRMB", "number", appState.settings.domesticFundsRMB, "0.01")}
+              <button type="submit">保存设置</button>
+              <p id="settings-status" class="status-text"></p>
+            </form>
+          </section>
+          <section class="card">
+            <h2>Google Sheets 同步</h2>
+            <p class="small">先部署 Apps Script，把 Web App URL 填到上面的设置里。同步前建议先导出 JSON 备份。</p>
+            <div class="actions">
+              <button type="button" data-action="sync-up">同步到 Google Sheets</button>
+              <button type="button" class="button-secondary" data-action="sync-down">从 Google Sheets 读取</button>
+            </div>
+            <p id="cloud-status" class="status-text"></p>
+          </section>
+          <section class="card">
+            <h2>口径规则</h2>
+            <div class="list">
+              ${rules.map((rule, index) => `<div class="row"><div><strong>${index + 1}. ${escapeHtml(rule)}</strong></div></div>`).join("")}
+            </div>
+          </section>
+        `;
+      }
+
+      function renderAssetCard(asset) {
+        const latest = getLatestFixedAssetHistory(asset.id);
+        const lastUpdateDate = latest?.date || asset.lastUpdateDate || "";
+        const updatedThisMonth = isDateInCurrentMonth(lastUpdateDate);
+        return `
+          <article class="card asset-card">
+            <h2>${escapeHtml(asset.name)}</h2>
+            <div class="metric-grid">
+              ${metricHtml("类型", asset.type)}
+              ${metricHtml("面积", asset.area ? `${asset.area}${asset.areaUnit || ""}` : "无")}
+              ${metricHtml("当前估值", formatRMB(asset.currentValueRMB))}
+              ${metricHtml("上次更新", lastUpdateDate || "未更新")}
+            </div>
+            <p class="small" style="margin: 10px 0 6px">${escapeHtml(asset.updateRule)}</p>
+            <span class="tag ${updatedThisMonth ? "" : "warn"}">${updatedThisMonth ? "本月已更新" : "本月未更新"}</span>
+            <p class="small" style="margin-top: 8px">来源：${escapeHtml(asset.source || "未填写")} · 备注：${escapeHtml(asset.note || "无")}</p>
+            <div class="actions">
+              <button type="button" data-action="select-asset" data-asset-id="${escapeHtml(asset.id)}">更新估值</button>
+              <button type="button" class="button-secondary" data-action="view-asset-history">查看历史</button>
+              <button type="button" class="button-secondary" data-action="edit-note" data-asset-id="${escapeHtml(asset.id)}">编辑备注</button>
+            </div>
+          </article>
+        `;
+      }
+
+      function progressHtml(label, value, detail) {
+        const pct = Math.max(0, Math.min((value || 0) * 100, 100));
+        return `
+          <div class="progress-block">
+            <div class="progress-head">
+              <span>${escapeHtml(label)}</span>
+              <strong>${formatPct(value)}</strong>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+            <p class="small">${escapeHtml(detail)}</p>
+          </div>
+        `;
+      }
+
+      function metricHtml(label, value) {
+        return `<div class="metric"><span>${escapeHtml(label)}</span><strong>${escapeHtml(value)}</strong></div>`;
+      }
+
+      function fieldHtml(label, name, type, value = "", step = "", extraClass = "") {
+        return `
+          <label class="field ${extraClass}">
+            <span>${escapeHtml(label)}</span>
+            <input name="${escapeHtml(name)}" type="${type}" value="${escapeHtml(value)}" ${step ? `step="${step}"` : ""} />
+          </label>
+        `;
+      }
+
+      function selectHtml(label, name, options) {
+        return `
+          <label class="field">
+            <span>${escapeHtml(label)}</span>
+            <select name="${escapeHtml(name)}">
+              ${options.map(([value, text]) => `<option value="${escapeHtml(value)}">${escapeHtml(text)}</option>`).join("")}
+            </select>
+          </label>
+        `;
+      }
+
+      function recordsHtml(records, renderer) {
+        if (!records.length) return `<p class="muted">暂无记录</p>`;
+        return `<div class="list">${records.map(renderer).join("")}</div>`;
+      }
+
+      function renderDepositRecord(record) {
+        return `
+          <div class="row">
+            <div><strong>${escapeHtml(record.account)}</strong><br /><span class="small">${escapeHtml(record.date)} · ${escapeHtml(record.type || "入金")} · ${escapeHtml(record.note || "")}</span></div>
+            <b>${record.currency === "USD" ? formatUSD(record.amount) : formatRMB(record.amount)}</b>
+          </div>
+        `;
+      }
+
+      function renderInvestmentRecord(record) {
+        return `
+          <div class="row">
+            <div><strong>${escapeHtml(record.account)}</strong><br /><span class="small">${escapeHtml(record.date)} · ${escapeHtml(record.note || "")}</span></div>
+            <b>${formatRMB(record.amountRMB)}</b>
+          </div>
+        `;
+      }
+
+      function renderFixedHistory(record) {
+        const asset = appState.fixedAssets.find((item) => item.id === record.assetId);
+        return `
+          <div class="row">
+            <div><strong>${escapeHtml(asset?.name || record.assetId)}</strong><br /><span class="small">${escapeHtml(record.date)} · ${escapeHtml(record.source || "")} · ${escapeHtml(record.note || "")}</span></div>
+            <b>${formatRMB(record.oldValueRMB)} → ${formatRMB(record.newValueRMB)}</b>
+          </div>
+        `;
+      }
+
+      function renderSocialHistory(record) {
+        return `
+          <div class="row">
+            <div><strong>${escapeHtml(record.date)}</strong><br /><span class="small">${escapeHtml(record.note || "")}</span></div>
+            <b>${record.paidMonths}期 · ${formatRMB(record.pensionBalanceRMB)}</b>
+          </div>
+        `;
+      }
+
+      document.addEventListener("click", (event) => {
+        const nav = event.target.closest("[data-view]");
+        if (nav) {
+          activeView = nav.dataset.view;
+          render();
+          window.scrollTo({ top: 0, behavior: "auto" });
+          return;
+        }
+
+        const action = event.target.closest("[data-action]");
+        if (!action) return;
+
+        if (action.dataset.action === "export") exportData();
+        if (action.dataset.action === "import") document.querySelector("#backup-file").click();
+        if (action.dataset.action === "sync-up") pushToGoogleSheets();
+        if (action.dataset.action === "sync-down") pullFromGoogleSheets();
+        if (action.dataset.action === "select-asset") {
+          const select = document.querySelector('select[name="assetId"]');
+          if (select) {
+            select.value = action.dataset.assetId;
+            select.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        }
+        if (action.dataset.action === "view-asset-history") {
+          document.querySelector("#fixed-history")?.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+          });
+        }
+        if (action.dataset.action === "social-focus") {
+          const input = document.querySelector(`[name="${action.dataset.field}"]`);
+          input?.scrollIntoView({ behavior: "smooth", block: "center" });
+          input?.focus();
+        }
+        if (action.dataset.action === "view-social-history") {
+          document.querySelector("#social-history")?.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+          });
+        }
+        if (action.dataset.action === "edit-note") editAssetNote(action.dataset.assetId);
+      });
+
+      document.addEventListener("change", (event) => {
+        if (event.target.matches("[data-rate-input]")) {
+          const value = Number(event.target.value);
+          if (Number.isFinite(value) && value > 0) {
+            appState.settings.usdCnyRate = value;
+            saveState();
+            render();
+          }
+        }
+        if (event.target.id === "backup-file") importData(event.target.files?.[0]);
+      });
+
+      document.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const form = event.target;
+        const formType = form.dataset.form;
+        if (formType === "deposit") saveDeposit(form);
+        if (formType === "investment") saveInvestment(form);
+        if (formType === "fixed") saveFixedAssetValue(form);
+        if (formType === "social") saveSocialSecurity(form);
+        if (formType === "settings") saveSettings(form);
+      });
+
+      function saveDeposit(form) {
+        const data = Object.fromEntries(new FormData(form));
+        const amount = Number(data.amount);
+        if (!Number.isFinite(amount) || amount <= 0) return setStatus("deposit-status", "请输入有效金额");
+        appState.deposits.push({
+          id: `deposit-${Date.now()}`,
+          date: data.date || getTodayIso(),
+          account: data.account,
+          amount,
+          currency: data.currency,
+          type: data.type,
+          note: data.note || "",
+          createdAt: new Date().toISOString()
+        });
+        saveState();
+        render();
+      }
+
+      function saveInvestment(form) {
+        const data = Object.fromEntries(new FormData(form));
+        const amountRMB = Number(data.amountRMB);
+        if (!Number.isFinite(amountRMB) || amountRMB <= 0) return setStatus("investment-status", "请输入有效金额");
+        appState.dailyInvestments.push({
+          id: `investment-${Date.now()}`,
+          date: data.date || getTodayIso(),
+          account: data.account,
+          amountRMB,
+          note: data.note || "",
+          createdAt: new Date().toISOString()
+        });
+        saveState();
+        render();
+      }
+
+      function saveFixedAssetValue(form) {
+        const data = Object.fromEntries(new FormData(form));
+        const asset = appState.fixedAssets.find((item) => item.id === data.assetId);
+        const newValueRMB = Number(data.newValueRMB);
+        if (!asset || !Number.isFinite(newValueRMB) || newValueRMB < 0) return setStatus("fixed-status", "请输入有效估值");
+        const oldValueRMB = Number(asset.currentValueRMB || 0);
+        asset.currentValueRMB = newValueRMB;
+        asset.source = data.source || asset.source || "";
+        asset.note = data.note || asset.note || "";
+        asset.lastUpdateDate = data.date || getTodayIso();
+        appState.fixedAssetHistory.push({
+          assetId: asset.id,
+          date: data.date || getTodayIso(),
+          oldValueRMB,
+          newValueRMB,
+          source: data.source || "",
+          note: data.note || ""
+        });
+        saveState();
+        render();
+      }
+
+      function editAssetNote(assetId) {
+        const asset = appState.fixedAssets.find((item) => item.id === assetId);
+        if (!asset) return;
+        const note = prompt("编辑备注", asset.note || "");
+        if (note === null) return;
+        asset.note = note;
+        saveState();
+        render();
+      }
+
+      function saveSocialSecurity(form) {
+        const data = Object.fromEntries(new FormData(form));
+        const social = appState.socialSecurity;
+        social.paidMonths = numberOrCurrent(data.paidMonths, social.paidMonths);
+        social.remainingMonths = Math.max(social.targetMonths - social.paidMonths, 0);
+        social.pension.paidMonths = social.paidMonths;
+        social.medical.paidMonths = social.paidMonths;
+        social.unemployment.paidMonths = social.paidMonths;
+        social.workInjury.paidMonths = social.paidMonths;
+        social.maternity.paidMonths = social.paidMonths;
+        social.pension.balanceRMB = numberOrCurrent(data.pensionBalanceRMB, social.pension.balanceRMB);
+        social.medical.totalPaidRMB = numberOrCurrent(data.medicalTotalPaidRMB, social.medical.totalPaidRMB);
+        social.medical.personalAccountRMB = numberOrCurrent(data.medicalPersonalAccountRMB, social.medical.personalAccountRMB);
+        social.unemployment.personalPaidRMB = numberOrCurrent(data.unemploymentPersonalPaidRMB, social.unemployment.personalPaidRMB);
+        social.unemployment.companyPaidRMB = numberOrCurrent(data.unemploymentCompanyPaidRMB, social.unemployment.companyPaidRMB);
+        social.workInjury.companyPaidRMB = numberOrCurrent(data.workInjuryCompanyPaidRMB, social.workInjury.companyPaidRMB);
+        social.maternity.companyPaidRMB = numberOrCurrent(data.maternityCompanyPaidRMB, social.maternity.companyPaidRMB);
+        appState.socialSecurityHistory.push({
+          date: data.date || getTodayIso(),
+          paidMonths: social.paidMonths,
+          pensionBalanceRMB: social.pension.balanceRMB,
+          medicalTotalPaidRMB: social.medical.totalPaidRMB,
+          medicalPersonalAccountRMB: social.medical.personalAccountRMB,
+          unemploymentPersonalPaidRMB: social.unemployment.personalPaidRMB,
+          unemploymentCompanyPaidRMB: social.unemployment.companyPaidRMB,
+          workInjuryCompanyPaidRMB: social.workInjury.companyPaidRMB,
+          maternityCompanyPaidRMB: social.maternity.companyPaidRMB,
+          note: data.note || ""
+        });
+        saveState();
+        render();
+      }
+
+      function saveSettings(form) {
+        const data = Object.fromEntries(new FormData(form));
+        appState.settings.usdCnyRate = numberOrCurrent(data.usdCnyRate, appState.settings.usdCnyRate);
+        appState.settings.appsScriptUrl = data.appsScriptUrl || "";
+        appState.settings.ibkrTargetAssetsUSD = numberOrCurrent(data.ibkrTargetAssetsUSD, appState.settings.ibkrTargetAssetsUSD);
+        appState.settings.schwabAssetsUSD = numberOrCurrent(data.schwabAssetsUSD, appState.settings.schwabAssetsUSD);
+        appState.settings.domesticFundsRMB = numberOrCurrent(data.domesticFundsRMB, appState.settings.domesticFundsRMB);
+        saveState();
+        render();
+      }
+
+      async function pushToGoogleSheets() {
+        const url = appState.settings.appsScriptUrl;
+        if (!url) return setStatus("cloud-status", "请先填写 Apps Script Web App URL");
+        try {
+          saveState();
+          const response = await fetch(url, {
+            method: "POST",
+            body: JSON.stringify({ state: appState })
+          });
+          const result = await response.json();
+          if (!result.ok) throw new Error(result.error || "同步失败");
+          setStatus("cloud-status", "已同步到 Google Sheets");
+        } catch (error) {
+          setStatus("cloud-status", `同步失败：${error.message}`);
+        }
+      }
+
+      async function pullFromGoogleSheets() {
+        const url = appState.settings.appsScriptUrl;
+        if (!url) return setStatus("cloud-status", "请先填写 Apps Script Web App URL");
+        try {
+          const response = await fetch(url);
+          const result = await response.json();
+          if (!result.ok || !result.state) {
+            throw new Error(result.error || "没有可读取的数据");
+          }
+          appState = normalizeState(result.state);
+          saveState();
+          render();
+          setStatus("cloud-status", "已从 Google Sheets 读取");
+        } catch (error) {
+          setStatus("cloud-status", `读取失败：${error.message}`);
+        }
+      }
+
+      function exportData() {
+        const dataStr = JSON.stringify(appState, null, 2);
+        const blob = new Blob([dataStr], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "financial_freedom_backup.json";
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+
+      function importData(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            if (!isValidImport(parsed)) throw new Error("备份结构不完整");
+            appState = normalizeState(parsed);
+            saveState();
+            activeView = "settings";
+            render();
+            setStatus("backup-status", "导入成功");
+          } catch (error) {
+            setStatus("backup-status", `导入失败：${error.message}`);
+          }
+        };
+        reader.readAsText(file);
+      }
+
+      function isValidImport(data) {
+        return (
+          data &&
+          data.settings &&
+          data.annualDeposits2026 &&
+          Array.isArray(data.fixedAssets) &&
+          data.socialSecurity
+        );
+      }
+
+      function getAnnualStats() {
+        const base = appState.annualDeposits2026;
+        const depositUSD = appState.deposits
+          .filter((record) => record.currency === "USD" && is2026(record.date))
+          .reduce((sum, record) => sum + Number(record.amount || 0), 0);
+        const depositRMB = appState.deposits
+          .filter((record) => record.currency === "RMB" && is2026(record.date))
+          .reduce((sum, record) => sum + Number(record.amount || 0), 0);
+        const investmentRMB = appState.dailyInvestments
+          .filter((record) => is2026(record.date))
+          .reduce((sum, record) => sum + Number(record.amountRMB || 0), 0);
+        const totalUSD = roundMoney(base.totalUSD + depositUSD);
+        const totalRMB = roundMoney(
+          totalUSD * appState.settings.usdCnyRate + depositRMB + investmentRMB
+        );
+        return {
+          ibkrUSD: roundMoney(
+            base.ibkrUSD +
+              appState.deposits
+                .filter((record) => record.account === "IBKR" && record.currency === "USD" && is2026(record.date))
+                .reduce((sum, record) => sum + Number(record.amount || 0), 0)
+          ),
+          schwabUSD: roundMoney(
+            base.schwabUSD +
+              appState.deposits
+                .filter((record) => record.account === "Schwab" && record.currency === "USD" && is2026(record.date))
+                .reduce((sum, record) => sum + Number(record.amount || 0), 0)
+          ),
+          totalUSD,
+          totalRMB,
+          minimumProgress: totalRMB / base.minimumTargetRMB,
+          satisfactionProgress: totalRMB / base.satisfactionTargetRMB,
+          minimumRemaining: Math.max(roundMoney(base.minimumTargetRMB - totalRMB), 0),
+          satisfactionRemaining: Math.max(roundMoney(base.satisfactionTargetRMB - totalRMB), 0)
+        };
+      }
+
+      function getIbkrStats() {
+        const ibkrUSD = Number(appState.settings.ibkrTargetAssetsUSD || 0);
+        return {
+          ibkrUSD,
+          progress500k: ibkrUSD / 500000,
+          progress1m: ibkrUSD / 1000000
+        };
+      }
+
+      function getA8Stats() {
+        const fixedAssetsRMB = getFixedAssetsTotal();
+        const broadInvestmentsRMB = roundMoney(
+          (Number(appState.settings.ibkrTargetAssetsUSD || 0) +
+            Number(appState.settings.schwabAssetsUSD || 0)) *
+            appState.settings.usdCnyRate +
+            Number(appState.settings.domesticFundsRMB || 0)
+        );
+        const currentRMB = roundMoney(fixedAssetsRMB + broadInvestmentsRMB);
+        return {
+          fixedAssetsRMB,
+          broadInvestmentsRMB,
+          currentRMB,
+          progress: currentRMB / A8_TARGET_RMB,
+          remainingRMB: Math.max(roundMoney(A8_TARGET_RMB - currentRMB), 0)
+        };
+      }
+
+      function getSocialStats() {
+        const social = appState.socialSecurity;
+        return {
+          paidMonths: social.paidMonths,
+          targetMonths: social.targetMonths,
+          remainingMonths: Math.max(social.targetMonths - social.paidMonths, 0),
+          progress: social.paidMonths / social.targetMonths
+        };
+      }
+
+      function getFixedAssetsTotal() {
+        return roundMoney(
+          appState.fixedAssets.reduce(
+            (sum, asset) => sum + Number(asset.currentValueRMB || 0),
+            0
+          )
+        );
+      }
+
+      function getFixedAssetMonthStatus() {
+        return {
+          allUpdated: appState.fixedAssets.every((asset) =>
+            isDateInCurrentMonth(
+              getLatestFixedAssetHistory(asset.id)?.date || asset.lastUpdateDate
+            )
+          )
+        };
+      }
+
+      function getFixedAssetReminder() {
+        const today = getTodayIso();
+        if (new Date(today).getDate() !== 1) return "";
+        const needsUpdate = appState.fixedAssets.some((asset) =>
+          shouldRemindFixedAssetUpdate(
+            today,
+            getLatestFixedAssetHistory(asset.id)?.date || asset.lastUpdateDate
+          )
+        );
+        return needsUpdate
+          ? "今天是固定资产月度估值更新日，请更新房产、车位、车辆和现金储备市值。"
+          : "";
+      }
+
+      function shouldRemindFixedAssetUpdate(today, lastUpdateDate) {
+        const current = new Date(today);
+        const day = current.getDate();
+        if (day !== 1) return false;
+        if (!lastUpdateDate) return true;
+        const last = new Date(lastUpdateDate);
+        return (
+          last.getMonth() !== current.getMonth() ||
+          last.getFullYear() !== current.getFullYear()
+        );
+      }
+
+      function getLatestFixedAssetHistory(assetId) {
+        return appState.fixedAssetHistory
+          .filter((record) => record.assetId === assetId)
+          .sort((a, b) => b.date.localeCompare(a.date))[0];
+      }
+
+      function isDateInCurrentMonth(date) {
+        if (!date) return false;
+        const current = new Date(getTodayIso());
+        const target = new Date(date);
+        return (
+          current.getFullYear() === target.getFullYear() &&
+          current.getMonth() === target.getMonth()
+        );
+      }
+
+      function setStatus(id, text) {
+        const element = document.querySelector(`#${id}`);
+        if (element) element.textContent = text;
+      }
+
+      function getViewTitle(view) {
+        return {
+          overview: "总览",
+          deposits: "入金",
+          dca: "定投",
+          fixed: "固定资产",
+          social: "社保",
+          settings: "设置"
+        }[view];
+      }
+
+      function numberOrCurrent(value, current) {
+        const number = Number(value);
+        return Number.isFinite(number) ? number : current;
+      }
+
+      function is2026(date) {
+        return String(date || "").startsWith("2026-");
+      }
+
+      function getTodayIso() {
+        const date = new Date();
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, "0");
+        const day = String(date.getDate()).padStart(2, "0");
+        return `${year}-${month}-${day}`;
+      }
+
+      function formatRMB(value) {
+        return `¥${Number(value || 0).toLocaleString("zh-CN", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        })}`;
+      }
+
+      function formatUSD(value) {
+        return `$${Number(value || 0).toLocaleString("en-US", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        })}`;
+      }
+
+      function formatPct(value) {
+        return `${(Number(value || 0) * 100).toFixed(2)}%`;
+      }
+
+      function formatNumber(value) {
+        return Number(value || 0).toLocaleString("zh-CN", {
+          maximumFractionDigits: 4
+        });
+      }
+
+      function roundMoney(value) {
+        return Math.round((Number(value || 0) + 1e-8) * 100) / 100;
+      }
+
+      function structuredCloneSafe(value) {
+        return JSON.parse(JSON.stringify(value));
+      }
+
+      function escapeHtml(value) {
+        return String(value ?? "")
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;")
+          .replaceAll("'", "&#039;");
+      }
+    </script>
+  </body>
+</html>
